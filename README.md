@@ -1,73 +1,47 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🚌 Panel de Gestión de Buses - Reto Técnico CIVA (Frontend)
 
-Currently, two official plugins are available:
+Interfaz de usuario desarrollada para consumir la API de Gestión de Buses, cumpliendo con los requerimientos del reto técnico FullStack.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📸 Vista Previa
 
-## React Compiler
+<img width="1780" height="937" alt="Captura desde 2026-04-05 00-03-13" src="https://github.com/user-attachments/assets/a392899f-35a2-4722-a84e-a504eba9abc1" />
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Tecnologías Utilizadas
 
-## Expanding the ESLint configuration
+* **Librería Principal:** React 19
+* **Lenguaje:** TypeScript
+* **Build Tool:** Vite
+* **Estilos:** CSS puro (Personalizado)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## ✨ Características Implementadas
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* **Requerimientos Obligatorios:**
+    * Uso de React 18+ y manejo de estado con `useState`.
+    * Fetching de datos utilizando `fetch` y `useEffect`.
+    * Visualización de los datos en una tabla estructurada.
+* **Requerimientos Opcionales (Plus):**
+    * Implementación de **Paginación** en el cliente (conectada al backend).
+    * Consumo del endpoint `/bus/{id}` al hacer clic en "Ver Detalle", mostrando la información en un alert nativo.
+    * Tipado estricto en toda la aplicación utilizando **TypeScript**.
+    * Separación de responsabilidades en la arquitectura (`services`, `components`, `types`).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 📋 Requisitos Previos
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* [Node.js](https://nodejs.org/) (Versión 18 o superior recomendada).
+* El backend de este reto debe estar en ejecución en `http://localhost:8080`.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## ⚙️ Configuración y Ejecución
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1.  Clonar el repositorio.
+2.  Instalar las dependencias:
+    ```bash
+    npm install
+    ```
+3.  Iniciar el servidor de desarrollo:
+    ```bash
+    npm run dev
+    ```
+4.  Abrir el navegador en la URL que indique la terminal (usualmente `http://localhost:5173`).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
